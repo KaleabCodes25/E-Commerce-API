@@ -1,8 +1,10 @@
 package org.yearup.controllers;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 import org.yearup.models.Category;
 import org.yearup.models.Product;
 import org.yearup.service.CategoryService;
@@ -41,8 +43,11 @@ public class CategoriesController {
     @GetMapping("/{id}")
     public Category getById(@PathVariable int id)
     {
+        Category category = categoryService.getById(id);
+        if(category == null)
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No category with id " + id);
         // get the category by id
-        return categoryService.getById(id);
+        return category;
     }
 
     // the url to return all products in category 1 would look like this
@@ -51,7 +56,7 @@ public class CategoriesController {
     public List<Product> getProductsById(@PathVariable int categoryId)
     {
         // get a list of product by categoryId
-        return null;
+        return productService.listByCategoryId(categoryId);
     }
 
     // add annotation to call this method for a POST action
