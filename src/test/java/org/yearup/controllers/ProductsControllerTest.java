@@ -40,5 +40,17 @@ class ProductsControllerTest {
                 .andExpect(jsonPath("$.name").value("God of War"));
     }
 
+    @Test
+    void getById_unknownId_returns404() throws Exception{
+        // Arrange
+        when(productService.getById(999)).thenReturn(null);
+
+        // Act and Assert
+        mockMvc.perform(get("/products/999"))
+                .andExpect(status().isNotFound());
+
+
+    }
+
 
 }
