@@ -71,7 +71,6 @@ public class CategoriesController {
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
 
-
     // add annotation to call this method for a PUT (update) action - the url path must include the categoryId
     // add annotation to ensure that only an ADMIN can call this function
     @PutMapping("/{id}")
