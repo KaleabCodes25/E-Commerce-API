@@ -21,8 +21,13 @@ public class ShoppingCartController
 {
     // a shopping cart controller depends on the service layer
     private ShoppingCartService shoppingCartService;
-    private UserService userService;
-
+    private UserService userService
+            ;
+    public ShoppingCartController(ShoppingCartService shoppingCartService, UserService userService)
+    {
+        this.shoppingCartService = shoppingCartService;
+        this.userService = userService;
+    }
 
     // each method in this controller requires a Principal object as a parameter
     @GetMapping
@@ -51,6 +56,7 @@ public class ShoppingCartController
     // http://localhost:8080/cart/products/15  (15 is the productId to be updated)
     // the BODY should be a ShoppingCartItem - quantity is the only value that will be updated; return the cart (200 OK)
     @PutMapping("products/{productId}")
+    @ResponseStatus(HttpStatus.OK)
     public ShoppingCart updateProduct(@PathVariable int productId,
                                       @RequestBody ShoppingCartItem shoppingCartItem,
                                       Principal principal){
@@ -60,5 +66,13 @@ public class ShoppingCartController
 
     // add a DELETE method to clear all products from the current users cart
     // http://localhost:8080/cart  - return the (now empty) cart so the front end can refresh it (200 OK)
+
+    @DeleteMapping
+    @ResponseStatus(HttpStatus.OK)
+    public ShoppingCart clearCart(Principal principal){
+
+        User user = userService.getByUserName(principal.getName());
+        return shoppingCartService.clearCart(user.getId());
+    }
 
 }
