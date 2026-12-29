@@ -51,4 +51,18 @@ public class ShoppingCartService
 
         return getByUserId(userId);
     }
+
+    public ShoppingCart updateQuantity(int userId,int productId,int quantity){
+        // only updating if item already in cart
+        CartItem item = shoppingCartRepository.findByUserIdAndProductId(userId,productId);
+
+        if(item !=null && quantity > 0 ){
+            item.setQuantity(quantity);
+            shoppingCartRepository.save(item);
+        }
+
+        return getByUserId(userId);
+    }
+
+
 }
