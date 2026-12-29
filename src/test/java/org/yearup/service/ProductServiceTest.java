@@ -9,6 +9,7 @@ import org.yearup.models.Product;
 import org.yearup.repository.ProductRepository;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -53,5 +54,22 @@ class ProductServiceTest {
 
         // Assert
         assertNull(actual);
+    }
+    @Test
+    void search_FilterByCategory_ReturnMatchingProducts() {
+        // Arrange
+        Product product = new Product(2, "God of War", new BigDecimal("49.99"), 1,
+                "Epic Norse mythology action-adventure for PlayStation.", "Action",
+                40, true, "god-of-war.jpg");
+
+        when(productRepository.findByCategoryId(1))
+                .thenReturn(List.of(product));
+
+        // Act
+        List<Product> actual = productService.search(1, null, null, null);
+
+        // Assert
+        assertEquals(1, actual.size());
+        assertEquals("God of War", actual.get(0).getName());
     }
 }
