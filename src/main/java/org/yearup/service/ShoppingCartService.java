@@ -70,5 +70,4 @@ public class ShoppingCartService
         return new ShoppingCart();
     }
 
-
 }
