@@ -40,6 +40,12 @@ public class ShoppingCartController
     // add a POST method to add a product to the cart - the url should be
     // http://localhost:8080/cart/products/15  (15 is the productId to be added)
     // return the updated cart with status 201 Created
+    @PostMapping("products/{productId}")
+    @ResponseStatus(HttpStatus.CREATED)
+    public ShoppingCart addProduct(@PathVariable int productId, Principal principal){
+        User user = userService.getByUserName(principal.getName());
+        return shoppingCartService.addProduct(user.getId(),productId);
+    }
 
 
 
