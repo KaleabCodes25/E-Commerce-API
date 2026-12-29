@@ -42,4 +42,16 @@ class ProductServiceTest {
         assertEquals(2,actual.getProductId());
         assertEquals("God of War", actual.getName());
     }
+
+    @Test
+    void getById_UnknownId_ReturnsNull(){
+        // Arrange
+        when(productRepository.findById(9999)).thenReturn(Optional.empty());
+
+        // Act
+        Product actual = productService.getById(9999);
+
+        // Assert
+        assertNull(actual);
+    }
 }
