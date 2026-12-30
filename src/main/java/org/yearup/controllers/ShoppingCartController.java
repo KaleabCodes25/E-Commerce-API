@@ -21,8 +21,8 @@ public class ShoppingCartController
 {
     // a shopping cart controller depends on the service layer
     private ShoppingCartService shoppingCartService;
-    private UserService userService
-            ;
+    private UserService userService;
+
     public ShoppingCartController(ShoppingCartService shoppingCartService, UserService userService)
     {
         this.shoppingCartService = shoppingCartService;
@@ -49,8 +49,8 @@ public class ShoppingCartController
     @PostMapping("products/{productId}")
     @ResponseStatus(HttpStatus.CREATED)
     public ShoppingCart addProduct(@PathVariable int productId, Principal principal){
-        User user = userService.getByUserName(principal.getName());
-        return shoppingCartService.addProduct(user.getId(),productId);
+
+        return shoppingCartService.addProduct(getUserID(principal),productId);
     }
     // add a PUT method to update an existing product in the cart - the url should be
     // http://localhost:8080/cart/products/15  (15 is the productId to be updated)
@@ -60,8 +60,8 @@ public class ShoppingCartController
     public ShoppingCart updateProduct(@PathVariable int productId,
                                       @RequestBody ShoppingCartItem shoppingCartItem,
                                       Principal principal){
-        User user = userService.getByUserName(principal.getName());
-        return shoppingCartService.updateQuantity(user.getId(),productId,shoppingCartItem.getQuantity());
+
+        return shoppingCartService.updateQuantity(getUserID(principal),productId,shoppingCartItem.getQuantity());
     }
 
     // add a DELETE method to clear all products from the current users cart
@@ -71,8 +71,13 @@ public class ShoppingCartController
     @ResponseStatus(HttpStatus.OK)
     public ShoppingCart clearCart(Principal principal){
 
-        User user = userService.getByUserName(principal.getName());
-        return shoppingCartService.clearCart(user.getId());
+        return shoppingCartService.clearCart(getUserID(principal));
+    }
+
+    private int getUserID(Principal principal){
+        String name = principal.getName();
+        User user = userService.getByUserName(name);
+        return user.getId();
     }
 
 }
