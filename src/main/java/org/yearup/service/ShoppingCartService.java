@@ -38,7 +38,7 @@ public class ShoppingCartService
 
     // add additional methods here
     public ShoppingCart addProduct(int userId, int productId){
-        CartItem cartItem = shoppingCartRepository.findByUserIdAndProductId(userId,productId);
+        CartItem cartItem = findItem(userId,productId);
         if(cartItem == null){
             cartItem = new CartItem();
             cartItem.setUserId(userId);
@@ -55,7 +55,7 @@ public class ShoppingCartService
 
     public ShoppingCart updateQuantity(int userId,int productId,int quantity){
         // only updating if item already in cart
-        CartItem item = shoppingCartRepository.findByUserIdAndProductId(userId,productId);
+        CartItem item = findItem(userId,productId);
 
         if(item !=null && quantity > 0 ){
             item.setQuantity(quantity);
@@ -68,6 +68,15 @@ public class ShoppingCartService
     public ShoppingCart clearCart(int userId){
         shoppingCartRepository.deleteByUserId(userId);
         return new ShoppingCart();
+    }
+
+    private CartItem findItem(int userID, int productId){
+        for (CartItem cartItem : shoppingCartRepository.findByUserId(userID)) {
+            if(cartItem.getProductId() == productId){
+                return cartItem;
+            }
+        }
+        return null;
     }
 
 }
