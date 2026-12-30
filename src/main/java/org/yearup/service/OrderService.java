@@ -31,12 +31,11 @@ public class OrderService {
 
         if(cart.getItems().isEmpty()){
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Shopping cart is empty!");
-
         }
         Order order = createOrder(userId);
 
         for (ShoppingCartItem item: cart.getItems().values()) {
-            order.getLines().add(createLine(order.getOrder_id(),item));
+            order.getLines().add(createLine(order.getOrderId(),item));
         }
 
         order.setTotal(cart.getTotal());
@@ -50,7 +49,7 @@ public class OrderService {
 
         Order order = new Order();
 
-        order.setUser_id(userId);
+        order.setUserId(userId);
         order.setDate(LocalDateTime.now());
         order.setAddress(profile.getAddress());
         order.setCity(profile.getCity());

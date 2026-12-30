@@ -13,10 +13,10 @@ public class Order {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "order_id")
-    private int order_id;
+    private int orderId;
 
     @Column(name = "user_id")
-    private int user_id;
+    private int userId;
 
     @Column(name = "date")
     private LocalDateTime date;
@@ -40,32 +40,31 @@ public class Order {
     private BigDecimal total;
 
     @Transient
-    private List<OrderLineItem> lines;
+    private List<OrderLineItem> lines = new ArrayList<>();
 
     public Order() {
     }
 
-    public Order(int order_id, int user_id, 
+    public Order(int orderId, int userId,
                  LocalDateTime date,
                  String address, String city, String state, String zip, 
                  BigDecimal shippingAmount) {
-        this.order_id = order_id;
-        this.user_id = user_id;
+        this.orderId = orderId;
+        this.userId = userId;
         this.date = date;
         this.address = address;
         this.city = city;
         this.state = state;
         this.zip = zip;
         this.shippingAmount = shippingAmount;
-        this.lines = new ArrayList<>();
     }
 
-    public int getOrder_id() {
-        return order_id;
+    public int getOrderId() {
+        return orderId;
     }
 
-    public int getUser_id() {
-        return user_id;
+    public int getUserId() {
+        return userId;
     }
 
     public LocalDateTime getDate() {
@@ -100,6 +99,14 @@ public class Order {
         return total;
     }
 
+    public void setOrderId(int orderId) {
+        this.orderId = orderId;
+    }
+
+    public void setUserId(int userId) {
+        this.userId = userId;
+    }
+
     public void setLines(List<OrderLineItem> lines) {
         this.lines = lines;
     }
@@ -108,9 +115,7 @@ public class Order {
         this.total = total;
     }
 
-    public void setUser_id(int user_id) {
-        this.user_id = user_id;
-    }
+
 
     public void setDate(LocalDateTime date) {
         this.date = date;
