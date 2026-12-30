@@ -11,7 +11,7 @@ public class OrderLineItem {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "order_line_item_id")
-    private  String orderLineItemId;
+    private int orderLineItemId;
 
     @Column(name = "order_id")
     private int orderId;
@@ -31,7 +31,7 @@ public class OrderLineItem {
     public OrderLineItem() {
     }
 
-    public OrderLineItem(String orderLineItemId, int orderId,
+    public OrderLineItem(int orderLineItemId, int orderId,
                          int productId, BigDecimal salesPrice,
                          int quantity, BigDecimal discount) {
         this.orderLineItemId = orderLineItemId;
@@ -42,7 +42,7 @@ public class OrderLineItem {
         this.discount = discount;
     }
 
-    public String getOrderLineItemId() {
+    public int getOrderLineItemId() {
         return orderLineItemId;
     }
 
@@ -66,7 +66,7 @@ public class OrderLineItem {
         return discount;
     }
 
-    public void setOrderLineItemId(String orderLineItemId) {
+    public void setOrderLineItemId(int orderLineItemId) {
         this.orderLineItemId = orderLineItemId;
     }
 
