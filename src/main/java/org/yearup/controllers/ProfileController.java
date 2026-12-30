@@ -26,8 +26,8 @@ public class ProfileController {
 
     @GetMapping
     public Profile getProfile(Principal principal){
-        User user = userService.getByUserName(principal.getName());
-        Profile profile = profileService.getByUserId(user.getId());
+
+        Profile profile = profileService.getByUserId(userId(principal));
 
         if(profile == null){
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
@@ -39,14 +39,21 @@ public class ProfileController {
     @PutMapping
     public Profile updateProfile(@RequestBody Profile profile,Principal principal){
 
-        User user = userService.getByUserName(principal.getName());
-        Profile updated = profileService.update(user.getId(),profile);
+
+        Profile updated = profileService.update(userId(principal),profile);
 
         if(updated==null){
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         }
 
         return updated;
+    }
+
+
+    private int userId(Principal principal){
+        String userName = principal.getName();
+        User user = userService.getByUserName(userName);
+        return user.getId();
     }
 
 
