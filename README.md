@@ -1,5 +1,5 @@
-# Project Title
-
+# E-Commerce API (Video Game Store)
+Video Game Store is a Java Spring Boot application that provides the backend functionality for an e-commerce website.
 <!-- HOW TO USE THIS TEMPLATE
      Save it as README.md at the root of your project, next to pom.xml. Replace every comment like this one
      with your own text; comments do not show on GitHub, so what you leave untouched shows as an empty heading.
@@ -8,19 +8,13 @@
 
 <!-- One sentence under the title: what the app is, for whom.
      Example: A console app that keeps a store's inventory in a csv file and lets a clerk search it. -->
-
 ## Description of the Project
-
+This project is a Java-based E-Commerce application built with Spring Boot and MySQL. It provides a RESTful API that
+supports an online video game store.The application allows users to browse products, search and filter products, manage shopping carts, update their profiles,
+and complete purchases through a checkout process.
 <!-- Three to five sentences. What the application does, who uses it, what problem it solves.
      Write it for someone who has never seen the workbook: a recruiter, a classmate, you in six months. -->
 
-## Class Diagram
-
-<!-- OPTIONAL. Only when the project asks for one (Capstone 2 onward). Export the diagram as a PNG into the
-     images folder and keep the line below. If your project has no class diagram, delete this whole section,
-     heading included. -->
-
-![Class Diagram](images/class-diagram.png)
 
 ## Features
 
@@ -31,9 +25,17 @@
      - Shows every product in the store
      - Searches products by name (bonus) -->
 
--
--
--
+- Displays products and product categories.
+- Searches and filters products by category, price, and subcategory
+- Retrieves individual products by ID.
+- Allows users to add products to their shopping cart.
+- Updates product quantities and removes items from the cart.
+- Calculates shopping cart totals.
+- Allows users to view and update their profiles.
+- Completes checkout by creating an order from the shopping cart.
+- Saves order details and individual order line items.
+- Clears the shopping cart after a successful checkout.
+- Protects API endpoints using authentication and authorization.
 
 ## User Stories
 
@@ -41,8 +43,11 @@
      As a [type of user], I want [some goal] so that [some reason].
      Same text as the cards on your GitHub project board. -->
 
-- As a ..., I want ..., so that ...
-- As a ..., I want ..., so that ...
+- As a user, I want to manage product categories so that I can organize the products available in the store.
+- As a user, I want to search and filter products so that I can find products that match my preferences.
+- As a user, I want to add products to my shopping cart so that I can save products for future purchases.
+- As a user, I want to view and update my profile so that my personal information stays current.
+- As a user, I want to check out my shopping cart so that I can complete my purchase and create an order.
 
 ## Setup
 
@@ -50,6 +55,8 @@
 
 - Java 17 (Amazon Corretto), the version used in class.
 - IntelliJ IDEA Community Edition: <https://www.jetbrains.com/idea/download/>
+- Insomnia
+- Mysql
 
 ### Running the application
 
@@ -68,7 +75,7 @@
      - `inventory.csv` sits at the project root, next to `pom.xml`. The program reads it at start.
      - `logs.txt` is created by the program at the project root on the first run. -->
 
--
+
 
 ## Technologies Used
 
@@ -91,9 +98,9 @@
      Optional GIF: LICEcap (free, Windows and Mac, <https://www.cockos.com/licecap/>) records a region of the
      screen straight to a .gif. Keep it under 10 seconds and under 10 MB, save it into `images`. -->
 
-![Main menu](images/menu.png)
+MainMenu![Main menu](images/mainMenu.gif)
 
-![One feature in action](images/feature.png)
+Feature![One feature in action](images/feature.gif)
 
 ## A piece of code I am proud of
 
@@ -102,31 +109,46 @@
      demo day and what you talk about in an interview. -->
 
 ```java
+ public ShoppingCart addProduct(int userId, int productId){
+        CartItem cartItem = findItem(userId,productId);
+        if(cartItem == null){
+            cartItem = new CartItem();
+            cartItem.setUserId(userId);
+            cartItem.setProductId(productId);
+            cartItem.setQuantity(1);
+        }else {
+            cartItem.setQuantity(cartItem.getQuantity() + 1);
+        }
 
+        shoppingCartRepository.save(cartItem);
+
+        return getByUserId(userId);
+    }
 ```
-
+I chose this piece of code because, it took me a while to implement compared to how simple it turned out to be.
 ## Future Work
 
 <!-- What you would add or fix next, one bullet each. Unfinished bonuses belong here. -->
 
--
--
+- Learn more about the front end application.
+- Add more product options
+- Have receipt display option
 
 ## Resources
 
 <!-- What helped you: the workbook, the week's hub pages, a tutorial, a documentation page. Real links. -->
 
 - Java YearUp Fall 2026 hub: <https://raymaroun.github.io/yearup-java-fall2026/>
--
+
 
 ## Author
 
 <!-- Your name and, if you like, your GitHub profile link. For a team workshop, one line per person with what each one built. -->
 
-- **Your Name**
+- **Kaleab Tsegaye**
 
 ## Thanks
 
 <!-- Optional. The people who helped: the instructor, a classmate who debugged with you, a mentor. -->
 
-- Thank you to ... for ...
+- Thank you to Raymond Maroun (Potato Sensei) for providing knowledge and resources.
