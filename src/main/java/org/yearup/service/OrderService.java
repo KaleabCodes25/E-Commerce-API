@@ -25,7 +25,41 @@ public class OrderService {
         this.shoppingCartService = shoppingCartService;
         this.profileService = profileService;
     }
+    @Transactional
+    public Order checkout(int userId){
+        ShoppingCart cart = shoppingCartService.getByUserId(userId);
 
+        if(cart.getItems().isEmpty()){
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Shopping cart is empty!");
+
+        }
+        Order order = createOrder(userId);
+
+        for (ShoppingCartItem item: cart.getItems().values()) {
+            order.getLines().add(createLine(order.getOrder_id(),item));
+        }
+
+        order.setTotal(cart.getTotal());
+        shoppingCartService.clearCart(userId);
+
+        return order;
+
+    }
+    private Order createOrder(int userId){
+        Profile profile = profileService.getByUserId(userId);
+
+        Order order = new Order();
+
+        order.setUser_id(userId);
+        order.setDate(LocalDateTime.now());
+        order.setAddress(profile.getAddress());
+        order.setCity(profile.getCity());
+        order.setState(profile.getState());
+        order.setZip(profile.getZip());
+
+
+        return orderRepository.save(order);
+    }
     private OrderLineItem createLine(int orderId,ShoppingCartItem item) {
 
         BigDecimal price = item.getProduct().getPrice();
