@@ -37,14 +37,17 @@ public class Order {
     private BigDecimal shippingAmount = BigDecimal.ZERO;
 
     @Transient
+    private BigDecimal total;
+
+    @Transient
     private List<OrderLineItem> lines;
 
     public Order() {
     }
 
-    public Order(int order_id, int user_id,
+    public Order(int order_id, int user_id, 
                  LocalDateTime date,
-                 String address, String city, String state, String zip,
+                 String address, String city, String state, String zip, 
                  BigDecimal shippingAmount) {
         this.order_id = order_id;
         this.user_id = user_id;
@@ -93,8 +96,16 @@ public class Order {
         return lines;
     }
 
-    public void setOrder_id(int order_id) {
-        this.order_id = order_id;
+    public BigDecimal getTotal() {
+        return total;
+    }
+
+    public void setLines(List<OrderLineItem> lines) {
+        this.lines = lines;
+    }
+
+    public void setTotal(BigDecimal total) {
+        this.total = total;
     }
 
     public void setUser_id(int user_id) {
@@ -119,13 +130,5 @@ public class Order {
 
     public void setZip(String zip) {
         this.zip = zip;
-    }
-
-    public void setShippingAmount(BigDecimal shippingAmount) {
-        this.shippingAmount = shippingAmount;
-    }
-
-    public void setLines(List<OrderLineItem> lines) {
-        this.lines = lines;
     }
 }
