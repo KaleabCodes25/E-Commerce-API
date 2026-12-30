@@ -31,17 +31,15 @@ public class OrderLineItem {
     public OrderLineItem() {
     }
 
-    public OrderLineItem(int orderLineItemId, int orderId,
+    public OrderLineItem( int orderId,
                          int productId, BigDecimal salesPrice,
                          int quantity, BigDecimal discount) {
-        this.orderLineItemId = orderLineItemId;
         this.orderId = orderId;
         this.productId = productId;
         this.salesPrice = salesPrice;
         this.quantity = quantity;
         this.discount = discount;
     }
-
     public int getOrderLineItemId() {
         return orderLineItemId;
     }
@@ -64,10 +62,6 @@ public class OrderLineItem {
 
     public BigDecimal getDiscount() {
         return discount;
-    }
-
-    public void setOrderLineItemId(int orderLineItemId) {
-        this.orderLineItemId = orderLineItemId;
     }
 
     public void setOrderId(int orderId) {
